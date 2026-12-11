@@ -49,15 +49,20 @@ h2 { font-size: clamp(30px, 3.4vw, 54px); font-weight: 400; letter-spacing: -.02
 .sec-head p { color: var(--muted); max-width: 46ch; }
 .dark { background: #000; color: #fff; }
 .dark .sec-head p, .dark figcaption span { color: #9A9A9A; }
-.grid { display: grid; gap: clamp(28px, 3vw, 44px) var(--gap); grid-template-columns: repeat(4, 1fr); }
-.grid.logos { grid-template-columns: repeat(3, 1fr); }
-.grid.wide { grid-template-columns: 1fr; }
+/* auto-fill: columns adjust to the screen, rows grow with the number of pieces */
+.grid { display: grid; gap: clamp(28px, 3vw, 44px) var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.grid.logos, .grid.co { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.sec:not(.all) .tile.extra { display: none; }
+.more { margin-top: 36px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--pill); font-weight: 500; cursor: pointer; }
+.dark .more { background: #222; color: #fff; }
+.more:hover { background: #DADADA; } .dark .more:hover { background: #333; }
 .tile[hidden] { display: none; }
 .media { position: relative; overflow: hidden; background: var(--tile); }
 .dark .media { background: #151515; }
 .logos .media { aspect-ratio: 3/2; background: #fff; box-shadow: inset 0 0 0 1px #E4E4E4; }
 .logos .media img { object-fit: contain; padding: 12%; }
-.wide .media { aspect-ratio: 1578/584; }
+.wide .media img { height: auto; }
 .co { list-style: none; padding: 0; }
 .co .media { aspect-ratio: 3/2; background: #fff; box-shadow: inset 0 0 0 1px #E4E4E4; }
 /* multiply hides the paper texture the logos were cut from */
@@ -108,11 +113,11 @@ dialog[open] .vw { animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; } }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .grid.logos { grid-template-columns: repeat(2, 1fr); }
+  .grid, .grid.logos, .grid.co { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
   .intro, .sec-head, .about, .about .cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
+  .top .mark { white-space: nowrap; } .top nav { gap: 12px; font-size: 14px; }
   .say { font-size: 14px; gap: 4px; padding-left: 10px; } .say .lead { display: none; }
   .say select { padding-right: 22px; background-position: right 7px center; }
   .exp { opacity: 1; }
@@ -164,15 +169,7 @@ dialog[open] .vw { animation: fade .25s ease; }
 
   <section class="sec clients" id="clients" aria-labelledby="h-clients">
     <div class="sec-head"><h2 id="h-clients">Companies I've worked with</h2><p>The two teams I've worked in, and the brands I've designed for along the way.</p></div>
-    <ul class="grid co">
-      <li><div class="media"><img src="_site/img/clients/saral-shikshya.png" alt="Saral Shikshya Academy logo" loading="lazy"></div><figcaption><strong>Saral Shikshya Academy</strong><span>In-house, Dec 2025 to now</span></figcaption></li>
-      <li><div class="media"><img src="_site/img/clients/samrajya-digital.png" alt="Samrajya Digital logo" loading="lazy"></div><figcaption><strong>Samrajya Digital</strong><span>In-house, May to Dec 2025</span></figcaption></li>
-      <li><div class="media"><img src="_site/img/clients/samrajya-education.png" alt="Samrajya Education logo" loading="lazy"></div><figcaption><strong>Samrajya Education</strong><span>Posters, banner and reels</span></figcaption></li>
-      <li><div class="media"><img src="_site/img/clients/abroad-gate.png" alt="Abroad Gate Education Consultancy logo" loading="lazy"></div><figcaption><strong>Abroad Gate</strong><span>Posters and reels</span></figcaption></li>
-      <li><div class="media"><img src="_site/img/clients/biggyaan.png" alt="Biggyaan logo" loading="lazy"></div><figcaption><strong>Biggyaan</strong><span>Posters and reels</span></figcaption></li>
-      <li><div class="media"><img src="_site/img/clients/college-guide-nepal.png" alt="College Guide Nepal logo" loading="lazy"></div><figcaption><strong>College Guide Nepal</strong><span>Logo, posters and reels</span></figcaption></li>
-      <li><div class="media"><img src="_site/img/clients/himmcom.png" alt="Himmcom Outlet logo" loading="lazy"></div><figcaption><strong>Himmcom Outlet</strong><span>Product posts</span></figcaption></li>
-    </ul>
+    <ul class="grid co" id="co"></ul>
   </section>
 
   <section class="sec about" id="about" aria-labelledby="h-about">
@@ -216,92 +213,64 @@ dialog[open] .vw { animation: fade .25s ease; }
 </dialog>
 
 <script>
-/* ============================================================
-   THE WORK. To add a piece: put the web copy in _site/img or _site/media
-   and add a line here. f = file name without extension.
-   cat: motion | poster | logo | video | banner
-   ============================================================ */
-const WORK = [
-  // motion graphics (videos: _site/media/<f>.mp4 + <f>.jpg poster)
-  { cat: "motion", f: "motion-graphic-abroad-gate-study-in-japan-reel", title: "Study in Japan reel", client: "Abroad Gate", desc: "Animated intake reel with bilingual kinetic type and a cherry-blossom palette." },
-  { cat: "motion", f: "motion-graphic-biggyaan-christmas-offer-reel", title: "Christmas offer reel", client: "Biggyaan", desc: "Gift-box reveal and festive motion for the NEB tuition app's holiday offer." },
-  { cat: "motion", f: "motion-graphic-college-guide-nepal-admission-promo", title: "Admission promo", client: "College Guide Nepal", desc: "A group-chat story told in motion: friends asking which college to join." },
-  { cat: "motion", f: "motion-graphic-reel-tuition-classes", title: "+2 tuition classes", client: "Saral Shikshya", desc: "Typographic reel announcing Plus Two classes, built around one bold number." },
-  { cat: "motion", f: "motion-graphic-abroad-promo", title: "Study in Australia", client: "Samrajya", desc: "Short destination promo with layered skyline and title animation." },
-  { cat: "motion", f: "motion-graphic-brand-maing", title: "Logo showcase", client: "Samrajya", desc: "Eight-second agency reel presenting a set of logo projects." },
-  { cat: "motion", f: "motion-graphic-account-demo-promo", title: "Accounting demo class", client: "Other", desc: "Explainer-style promo animating debit and credit for a free demo class." },
-  { cat: "motion", f: "motion-graphic-video", title: "Lyric edit", client: "Other", desc: "Mood edit pairing close-up footage with handwritten-style lyric captions." },
-  // posters (_site/img)
-  { cat: "poster", f: "poster-design-cristmash-ad", title: "NEB tuition Christmas offer", client: "Biggyaan", desc: "App offer post with 3D phone, gifts and a seasonal headline." },
-  { cat: "poster", f: "poster-design-sport", title: "Predict & Win", client: "Saral Shikshya", desc: "NPL final engagement post with team crests and cash-prize mechanics." },
-  { cat: "poster", f: "poster-design-japan-promo", title: "Study in Japan", client: "Abroad Gate", desc: "Intake poster with Japanese landmarks and counselling details." },
-  { cat: "poster", f: "poster-design-congrulation-post", title: "Rank 1 congratulations", client: "Saral Shikshya", desc: "Result post celebrating a CEE B.Sc. Nursing topper." },
-  { cat: "poster", f: "poster-design-facebook-post", title: "Entrance preparation 2084", client: "Saral Shikshya", desc: "B.Sc. CSIT and Engineering class launch with physical and online options." },
-  { cat: "poster", f: "poster-design-contry-promo3", title: "Study in UK", client: "Samrajya", desc: "Master's degree offer with key requirements set in quick-read badges." },
-  { cat: "poster", f: "poster-design-app-promote", title: "CBT test for IOE aspirants", client: "Saral Shikshya", desc: "App-based mock test promo for the rebranded Saral Pathshala." },
-  { cat: "poster", f: "poster-design-japanpromo", title: "Japanese N4 classes", client: "Abroad Gate", desc: "Language course poster with feature list and limited-seat call to action." },
-  { cat: "poster", f: "poster-design-contry-promo", title: "Study in Australia", client: "Samrajya", desc: "Destination poster with Sydney skyline and visa highlights." },
-  { cat: "poster", f: "poster-design-festive-post", title: "Laxmi Puja greeting", client: "College Guide Nepal", desc: "Tihar greeting with marigold garlands and Devanagari lettering." },
-  { cat: "poster", f: "poster-design-promotion-ad", title: "Admission open", client: "Saral Shikshya", desc: "Entrance class admission post with a 50% early discount." },
-  { cat: "poster", f: "poster-design-product", title: "Lenovo LOQ offer", client: "Other", desc: "Retail product post for a gaming laptop with specs and festive gifts." },
-  { cat: "poster", f: "poster-design-country-promo-2", title: "Study abroad", client: "Samrajya", desc: "Multi-country poster for India, UK, Australia, USA and Bangladesh." },
-  { cat: "poster", f: "poster-design-class-promote", title: "Free recorded classes", client: "Saral Shikshya", desc: "Saral Pathshala app promo for anytime video lessons." },
-  { cat: "poster", f: "poster-design-promo-country", title: "Study abroad intake", client: "Samrajya", desc: "Australia, USA, UK and Korea in one flag-led layout." },
-  { cat: "poster", f: "poster-design-brand-promotion", title: "Digital experiences", client: "Samrajya", desc: "Agency brand post showing print and screen work together." },
-  { cat: "poster", f: "poster-design-festive-post-env", title: "World Environment Day", client: "Samrajya", desc: "Awareness post: a globe plugged into a mouse cable, growing leaves." },
-  // logos
-  { cat: "logo", f: "logo-design-coffee", ext: "png", title: "Pahadi Coffee House", client: "Other", desc: "Mountain-in-a-cup mark with a warm slab wordmark." },
-  { cat: "logo", f: "logo-design-jeevan-mart", ext: "png", title: "Jeevan Mart", client: "Other", desc: "Retail wordmark where the J doubles as a shopping cart." },
-  { cat: "logo", f: "logo-design-yak-ride", title: "Yak Ride", client: "Other", desc: "Yak-horn mark for a ride service, set in friendly green." },
-  { cat: "logo", f: "logo-design-college-guide-nepal", title: "College Guide Nepal", client: "College Guide Nepal", desc: "Open book and graduation cap for an admissions guide." },
-  { cat: "logo", f: "logo-design-saral-shikshya-tuition", title: "Saral Shikshya Tuition", client: "Saral Shikshya", desc: "Sub-brand lockup for the academy's tuition classes." },
-  // video editing
-  { cat: "video", f: "video-editing-intake", title: "Intake announcement", client: "Samrajya", desc: "Presenter-led reel cut tight for an upcoming study-abroad intake." },
-  { cat: "video", f: "video-editing-videoo", title: "Academy feature", client: "Saral Shikshya", desc: "On-camera piece filmed at the academy, edited with captions." },
-  { cat: "video", f: "video-editing-content", title: "Agency content reel", client: "Samrajya", desc: "Talking-head social content for Samrajya Digital." },
-  { cat: "video", f: "video-editing-video", title: "MSc Cyber Security", client: "Other", desc: "Course explainer with bold on-screen titles over presenter footage." },
-  // banners
-  { cat: "banner", f: "banner-baner", title: "Study abroad banner", client: "Samrajya", desc: "Wide header with landmarks, flags and a flying-student hero." },
-];
+/* The work and client lists live in data.json. Edit them with admin.html. */
 const CATS = { motion: "Motion graphics", poster: "Poster design", logo: "Logo design", video: "Video editing", banner: "Banners" };
-const CLIENTS = ["Saral Shikshya", "Samrajya", "Abroad Gate", "Biggyaan", "College Guide Nepal", "Other"];
+const SHOW = 12; // pieces per section before "Show all"
 const isVid = w => w.cat === "motion" || w.cat === "video";
-const src = w => isVid(w) ? `_site/media/${w.f}.mp4` : `_site/img/${w.f}.${w.ext || "jpg"}`;
-const poster = w => `_site/media/${w.f}.jpg`;
-WORK.forEach((w, i) => console.assert(CATS[w.cat] && CLIENTS.includes(w.client), "Bad WORK entry", i, w));
-
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ICON_OFF = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2"/></svg>`;
 const ICON_ON = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+let WORK = [];
 
 /* ---------- tiles ---------- */
 function tile(w, i) {
+  const t = esc(w.title), poster = w.poster ? ` poster="${esc(w.poster)}"` : "";
   const media = isVid(w)
-    ? `<video class="auto" muted loop playsinline preload="none" poster="${poster(w)}" src="${src(w)}"></video>
-       <button class="snd" type="button" aria-pressed="false" aria-label="Sound for ${w.title}"><span class="ic"><span class="off">${ICON_OFF}</span><span class="on">${ICON_ON}</span><span class="off">Tap for sound</span><span class="on">Sound on</span></span></button>
-       <button class="exp" type="button" data-i="${i}" aria-label="Open ${w.title} larger"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`
-    : `<button class="open" type="button" data-i="${i}" aria-label="Open ${w.title}"><img src="${src(w)}" alt="${w.title}: ${w.desc}" loading="lazy"></button>`;
+    ? `<video class="auto" muted loop playsinline preload="none"${poster} src="${esc(w.src)}"></video>
+       <button class="snd" type="button" aria-pressed="false" aria-label="Sound for ${t}"><span class="ic"><span class="off">${ICON_OFF}</span><span class="on">${ICON_ON}</span><span class="off">Tap for sound</span><span class="on">Sound on</span></span></button>
+       <button class="exp" type="button" data-i="${i}" aria-label="Open ${t} larger"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`
+    : `<button class="open" type="button" data-i="${i}" aria-label="Open ${t}"><img src="${esc(w.src)}" alt="${t}${w.desc ? ": " + esc(w.desc) : ""}" loading="lazy"></button>`;
   const ratio = isVid(w) ? "9/16" : w.cat === "poster" ? "1" : "";
-  return `<figure class="tile" data-i="${i}"><div class="media"${ratio ? ` style="aspect-ratio:${ratio}"` : ""}>${media}</div><figcaption><strong>${w.title}</strong><span>${w.desc}</span></figcaption></figure>`;
+  return `<figure class="tile" data-i="${i}"><div class="media"${ratio ? ` style="aspect-ratio:${ratio}"` : ""}>${media}</div><figcaption><strong>${t}</strong><span>${esc(w.desc)}</span></figcaption></figure>`;
 }
-document.querySelectorAll(".sec[data-cat]").forEach(sec => {
-  sec.querySelector(".grid").innerHTML = WORK.map((w, i) => w.cat === sec.dataset.cat ? tile(w, i) : "").join("");
-});
 
-/* hero wall: posters and reels interleaved, doubled for a seamless loop */
-const reels = WORK.filter(w => w.cat === "motion"), posters = WORK.filter(w => w.cat === "poster");
-const wall = posters.flatMap((p, k) => k % 2 ? [p] : [p, reels[(k / 2) % reels.length]]).slice(0, 16);
-const wallHTML = wall.map(w => isVid(w)
-  ? `<video class="rl auto" muted loop playsinline preload="none" poster="${poster(w)}" src="${src(w)}"></video>`
-  : `<img class="sq" src="${src(w)}" alt="" loading="lazy">`).join("");
-document.getElementById("track").innerHTML = wallHTML + wallHTML;
+function render() {
+  document.querySelectorAll(".sec[data-cat]").forEach(sec => {
+    const items = WORK.map((w, i) => [w, i]).filter(([w]) => w.cat === sec.dataset.cat);
+    sec.hidden = !items.length;
+    sec.querySelector(".grid").innerHTML = items.map(([w, i]) => tile(w, i)).join("");
+    sec.querySelectorAll(".tile").forEach((t, k) => t.classList.toggle("extra", k >= SHOW));
+    sec.querySelector(".more")?.remove();
+    if (items.length > SHOW) sec.insertAdjacentHTML("beforeend", `<button type="button" class="more">Show all ${items.length}</button>`);
+  });
+
+  /* hero wall: posters and reels interleaved, doubled for a seamless loop */
+  const reels = WORK.filter(w => w.cat === "motion"), posters = WORK.filter(w => w.cat === "poster");
+  const wall = posters.flatMap((p, k) => k % 2 || !reels.length ? [p] : [p, reels[(k / 2) % reels.length]]).slice(0, 16);
+  const wallHTML = wall.map(w => isVid(w)
+    ? `<video class="rl auto" muted loop playsinline preload="none"${w.poster ? ` poster="${esc(w.poster)}"` : ""} src="${esc(w.src)}"></video>`
+    : `<img class="sq" src="${esc(w.src)}" alt="" loading="lazy">`).join("");
+  document.getElementById("track").innerHTML = wallHTML + wallHTML;
+  document.querySelector(".wall").hidden = !wall.length;
+
+  /* clients */
+  document.getElementById("co").innerHTML = CLIENT_LIST.map(c => `<li><div class="media"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy"></div><figcaption><strong>${esc(c.name)}</strong><span>${esc(c.note)}</span></figcaption></li>`).join("");
+  document.getElementById("clients").hidden = !CLIENT_LIST.length;
+
+  /* filter options come from the data, so new clients appear on their own */
+  const names = [...new Set(WORK.map(w => w.client).filter(Boolean))];
+  fCat.innerHTML = `<option value="">Everything</option>` + Object.entries(CATS).filter(([k]) => WORK.some(w => w.cat === k)).map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
+  fClient.innerHTML = `<option value="">Everyone</option>` + names.map(c => `<option>${esc(c)}</option>`).join("") + (WORK.some(w => !w.client) ? `<option value="-">Other brands</option>` : "");
+
+  document.querySelectorAll("video.auto").forEach(v => io.observe(v));
+}
 
 /* ---------- autoplay only what is on screen ---------- */
 const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
   if (isIntersecting) { if (!reduce || !v.muted) v.play().catch(() => {}); }
   else { v.pause(); if (!v.muted) setSound(v, false); }
 }), { threshold: .2 });
-document.querySelectorAll("video.auto").forEach(v => io.observe(v));
 
 /* ---------- sound: one tile at a time, only on click ---------- */
 function setSound(v, on) {
@@ -317,24 +286,25 @@ document.getElementById("work").addEventListener("click", e => {
     setSound(v, on);
     return;
   }
+  const m = e.target.closest(".more");
+  if (m) { m.closest(".sec").classList.add("all"); m.remove(); return; }
   const o = e.target.closest(".open, .exp");
   if (o) openViewer(+o.dataset.i, o);
 });
 
 /* ---------- sentence filter ---------- */
 const fCat = document.getElementById("f-cat"), fClient = document.getElementById("f-client");
-fCat.innerHTML = `<option value="">Everything</option>` + Object.entries(CATS).map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
-fClient.innerHTML = `<option value="">Everyone</option>` + CLIENTS.map(c => `<option>${c === "Other" ? "Other brands" : c}</option>`).join("");
 function applyFilter() {
-  const cat = fCat.value, client = fClient.value === "Other brands" ? "Other" : fClient.value;
+  const cat = fCat.value, client = fClient.value;
   let any = false;
   document.querySelectorAll(".sec[data-cat]").forEach(sec => {
     let n = 0;
     sec.querySelectorAll(".tile").forEach(t => {
-      const w = WORK[t.dataset.i], ok = (!cat || w.cat === cat) && (!client || w.client === client);
+      const w = WORK[t.dataset.i], ok = (!cat || w.cat === cat) && (!client || (client === "-" ? !w.client : w.client === client));
       t.hidden = !ok; n += ok;
     });
     sec.hidden = !n; any ||= !!n;
+    sec.classList.toggle("all", !!(cat || client) || !sec.querySelector(".more"));
   });
   document.getElementById("none").hidden = any;
   document.getElementById("work").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -348,14 +318,14 @@ function show(p) {
   pos = (p + list.length) % list.length;
   const w = WORK[list[pos]];
   stage.innerHTML = isVid(w)
-    ? `<video src="${src(w)}" poster="${poster(w)}" controls autoplay playsinline></video>`
-    : `<img src="${src(w)}" alt="${w.title}: ${w.desc}">`;
+    ? `<video src="${esc(w.src)}"${w.poster ? ` poster="${esc(w.poster)}"` : ""} controls autoplay playsinline></video>`
+    : `<img src="${esc(w.src)}" alt="${esc(w.title)}">`;
   document.getElementById("v-title").textContent = w.title;
-  document.getElementById("v-desc").textContent = `${CATS[w.cat]}${w.client !== "Other" ? ", " + w.client : ""}. ${w.desc}`;
+  document.getElementById("v-desc").textContent = `${CATS[w.cat]}${w.client ? ", " + w.client : ""}. ${w.desc || ""}`;
 }
 function openViewer(i, from) {
   opener = from;
-  list = [...document.querySelectorAll(".tile:not([hidden])")].filter(t => !t.closest("[hidden]")).map(t => +t.dataset.i);
+  list = [...document.querySelectorAll("#work .tile")].filter(t => t.offsetParent).map(t => +t.dataset.i);
   document.querySelectorAll("video.auto").forEach(v => { v.pause(); if (!v.muted) setSound(v, false); });
   show(list.indexOf(i)); dlg.showModal();
 }
@@ -367,6 +337,18 @@ dlg.addEventListener("close", () => {
   stage.innerHTML = ""; opener?.focus();
   document.querySelectorAll("video.auto").forEach(v => { io.unobserve(v); io.observe(v); }); // resume visible ones
 });
+
+/* ---------- load ---------- */
+let CLIENT_LIST = [];
+fetch("data.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    WORK = (d.work || []).filter(w => CATS[w.cat] && w.src);
+    CLIENT_LIST = d.clients || [];
+    console.assert(WORK.length === (d.work || []).length, "Some data.json entries have no category or file and were skipped");
+    render();
+  })
+  .catch(() => { document.getElementById("none").hidden = false; document.getElementById("none").textContent = "The work couldn't load. Refresh the page to try again."; });
 </script>
 </body>
 </html>

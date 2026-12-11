@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html, body { background: #fff; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 16px/1.4 "Geist", "Helvetica Neue", Arial, sans-serif; color: #000; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #1F5BFF; outline-offset: 2px; }
+[hidden] { display: none !important; }
+header { position: sticky; top: 0; z-index: 5; background: #fff; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #E4E4E4; }
+header strong { font-weight: 600; }
+.status { color: #6E6E6E; font-size: 14px; }
+.status.err { color: #C21B1B; } .status.ok { color: #137333; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 120px; }
+h1 { font-size: 32px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; }
+p.help { color: #6E6E6E; max-width: 62ch; margin-bottom: 20px; }
+p.help a { color: #000; }
+label { display: grid; gap: 4px; font-size: 14px; color: #6E6E6E; }
+input, select, textarea { border: 1px solid #D4D4D4; border-radius: 6px; padding: 9px 10px; background: #fff; color: #000; width: 100%; }
+textarea { resize: vertical; min-height: 60px; }
+.btn { min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #EDEDED; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.btn:hover { background: #DFDFDF; }
+.btn.primary { background: #000; color: #fff; } .btn.primary:hover { background: #333; }
+.btn.danger { color: #C21B1B; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.login { display: grid; gap: 14px; max-width: 520px; }
+.check { display: flex; gap: 8px; align-items: center; color: #000; font-size: 15px; }
+.check input { width: auto; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 20px; }
+.tabs button { min-height: 40px; padding: 0 14px; border: 1px solid #D4D4D4; border-radius: 6px; background: #fff; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #000; color: #fff; border-color: #000; }
+.tabs .n { opacity: .6; margin-left: 4px; font-size: 13px; }
+.drop { display: grid; place-items: center; gap: 6px; padding: 28px; border: 2px dashed #CFCFCF; border-radius: 10px; text-align: center; color: #6E6E6E; cursor: pointer; margin-bottom: 20px; }
+.drop.over { border-color: #000; background: #F6F6F6; color: #000; }
+.drop strong { color: #000; font-weight: 500; }
+.progress { list-style: none; padding: 0; margin: -8px 0 20px; font-size: 14px; color: #6E6E6E; }
+.rows { list-style: none; padding: 0; display: grid; gap: 12px; }
+.row { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; padding: 12px; border: 1px solid #E4E4E4; border-radius: 10px; align-items: start; }
+.th { width: 120px; aspect-ratio: 1; background: #F1F1F1; border-radius: 6px; overflow: hidden; }
+.th img, .th video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fields .full { grid-column: 1 / -1; }
+.acts { display: grid; gap: 6px; }
+.acts .pair { display: flex; gap: 6px; }
+.acts .pair .btn { padding: 0 12px; }
+.empty { color: #6E6E6E; padding: 32px 0; text-align: center; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; }
+  .th { width: 100%; aspect-ratio: 16/10; }
+  .fields { grid-template-columns: 1fr; }
+  .acts { grid-template-columns: repeat(2, auto); justify-content: start; }
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>Portfolio admin</strong>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+  <div style="display:flex;gap:8px">
+    <a class="btn" href="./" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none">View site</a>
+    <button class="btn primary" id="save" disabled>Save changes</button>
+  </div>
+</header>
+
+<main>
+  <!-- step 1: connect to GitHub -->
+  <section id="login">
+    <h1>Sign in</h1>
+    <p class="help">Changes are saved straight to your GitHub repository, and the live site updates about a minute later. To sign in, paste a GitHub token that can edit this one repository.
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a>: choose "Only select repositories", pick <b>personal-portfolio</b>, and under Repository permissions set <b>Contents</b> to "Read and write".</p>
+    <form class="login" id="login-form">
+      <label>Repository<input id="repo" value="aayushpoudel877-collab/personal-portfolio" required autocomplete="off"></label>
+      <label>GitHub token<input id="token" type="password" required autocomplete="off" placeholder="github_pat_…"></label>
+      <label class="check"><input type="checkbox" id="remember"> Stay signed in on this device</label>
+      <div><button class="btn primary">Sign in</button></div>
+    </form>
+  </section>
+
+  <!-- step 2: edit -->
+  <section id="editor" hidden>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <label class="drop" id="drop">
+      <strong id="drop-title">Add files</strong>
+      <span id="drop-hint">Drop files here or click to choose. You can pick many at once.</span>
+      <input type="file" id="file" multiple hidden>
+    </label>
+    <ul class="progress" id="progress"></ul>
+    <ul class="rows" id="rows"></ul>
+    <p style="margin-top:40px"><button class="btn" id="logout">Sign out</button></p>
+  </section>
+</main>
+
+<datalist id="client-names"></datalist>
+
+<script>
+const CATS = { motion: "Motion graphics", poster: "Poster design", logo: "Logo design", video: "Video editing", banner: "Banners" };
+const TABS = { ...CATS, clients: "Companies" };
+const VIDEO_MAX_MB = 40; // GitHub's file API struggles above this
+const IMAGE_MAX_PX = 1600;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let repo = "", token = "", data = null, dataSha = "", tab = "motion", dirty = false;
+const local = {}; // path -> object URL, so new uploads preview before the site rebuilds
+
+function status(msg, kind = "") { $("status").textContent = msg; $("status").className = "status " + kind; }
+function setDirty(v) { dirty = v; $("save").disabled = !v; if (v) status("Unsaved changes"); }
+addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+/* ---------- GitHub API ---------- */
+async function gh(path, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+    ...opts, headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...(opts.body ? { "Content-Type": "application/json" } : {}) },
+  });
+  if (!r.ok) {
+    const msg = { 401: "The token was rejected. Check it and sign in again.", 403: "The token can't write to this repository. Give it Contents: Read and write.", 404: "Repository not found, or the token can't see it.", 409: "The site changed somewhere else. Reload this page and try again.", 422: "GitHub refused the file. It may be too large." }[r.status];
+    throw new Error(msg || `GitHub error ${r.status}`);
+  }
+  return r.status === 204 ? null : r.json();
+}
+const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
+function bytesToB64(bytes) { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); }
+async function putFile(path, blob, message) {
+  const content = bytesToB64(new Uint8Array(await blob.arrayBuffer()));
+  let sha; try { sha = (await gh(`/contents/${encodeURI(path)}`)).sha; } catch { /* new file */ }
+  await gh(`/contents/${encodeURI(path)}`, { method: "PUT", body: JSON.stringify({ message, content, ...(sha ? { sha } : {}) }) });
+}
+
+/* ---------- sign in ---------- */
+$("login-form").onsubmit = async e => {
+  e.preventDefault();
+  repo = $("repo").value.trim(); token = $("token").value.trim();
+  await connect($("remember").checked);
+};
+async function connect(remember) {
+  status("Signing in…");
+  try {
+    const f = await gh("/contents/data.json");
+    data = JSON.parse(b64ToText(f.content)); dataSha = f.sha;
+    data.work ||= []; data.clients ||= [];
+    (remember ? localStorage : sessionStorage).setItem("pf-auth", JSON.stringify({ repo, token }));
+    $("login").hidden = true; $("editor").hidden = false;
+    status("Signed in", "ok"); render();
+  } catch (err) { status(err.message, "err"); sessionStorage.removeItem("pf-auth"); localStorage.removeItem("pf-auth"); }
+}
+$("logout").onclick = () => { if (dirty && !confirm("You have unsaved changes. Sign out anyway?")) return; localStorage.removeItem("pf-auth"); sessionStorage.removeItem("pf-auth"); dirty = false; location.reload(); };
+const saved = JSON.parse(localStorage.getItem("pf-auth") || sessionStorage.getItem("pf-auth") || "null");
+if (saved) { ({ repo, token } = saved); connect(!!localStorage.getItem("pf-auth")); }
+
+/* ---------- list ---------- */
+const isVidCat = c => c === "motion" || c === "video";
+const items = () => tab === "clients" ? data.clients.map((c, i) => [c, i]) : data.work.map((w, i) => [w, i]).filter(([w]) => w.cat === tab);
+const url = p => local[p] || p;
+
+function render() {
+  $("tabs").innerHTML = Object.entries(TABS).map(([k, l]) => {
+    const n = k === "clients" ? data.clients.length : data.work.filter(w => w.cat === k).length;
+    return `<button role="tab" aria-selected="${k === tab}" data-tab="${k}">${l}<span class="n">${n}</span></button>`;
+  }).join("");
+  const vid = isVidCat(tab);
+  $("file").accept = vid ? "video/mp4,video/webm,video/quicktime" : "image/*";
+  $("drop-title").textContent = tab === "clients" ? "Add company logos" : `Add to ${TABS[tab]}`;
+  $("drop-hint").textContent = vid ? `Drop videos here or click to choose. MP4 works best; keep each under ${VIDEO_MAX_MB} MB.` : "Drop images here or click to choose. You can pick many at once; large images are resized for you.";
+  $("client-names").innerHTML = [...new Set(data.work.map(w => w.client).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("");
+
+  const list = items();
+  $("rows").innerHTML = list.length ? list.map(([it, i], k) => {
+    const isClient = tab === "clients", src = isClient ? it.logo : it.src;
+    const thumb = !isClient && isVidCat(it.cat)
+      ? `<video src="${esc(url(src))}" ${it.poster ? `poster="${esc(url(it.poster))}"` : ""} muted preload="metadata"></video>`
+      : `<img src="${esc(url(src))}" alt="" loading="lazy">`;
+    const fields = isClient
+      ? `<label>Company name<input data-f="name" value="${esc(it.name)}"></label>
+         <label>Line under the logo<input data-f="note" value="${esc(it.note)}" placeholder="e.g. Posters and reels"></label>`
+      : `<label>Title<input data-f="title" value="${esc(it.title)}"></label>
+         <label>Client<input data-f="client" value="${esc(it.client)}" list="client-names" placeholder="Leave empty for other brands"></label>
+         <label class="full">Description<textarea data-f="desc" rows="2">${esc(it.desc)}</textarea></label>
+         <label>Section<select data-f="cat">${Object.entries(CATS).filter(([c]) => isVidCat(c) === isVidCat(it.cat)).map(([c, l]) => `<option value="${c}"${c === it.cat ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+    return `<li class="row" data-i="${i}">
+      <div class="th">${thumb}</div>
+      <div class="fields">${fields}</div>
+      <div class="acts">
+        <div class="pair"><button class="btn" data-a="up" aria-label="Move up"${k === 0 ? " disabled" : ""}>↑</button><button class="btn" data-a="down" aria-label="Move down"${k === list.length - 1 ? " disabled" : ""}>↓</button></div>
+        <label class="btn" style="display:grid;place-items:center;color:#000;font-size:16px">Replace file<input type="file" data-a="replace" accept="${isClient || !isVidCat(it.cat) ? "image/*" : "video/*"}" hidden></label>
+        <button class="btn danger" data-a="del">Remove</button>
+      </div></li>`;
+  }).join("") : `<li class="empty">Nothing here yet. Add files above.</li>`;
+}
+
+$("tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; render(); } };
+
+// typing edits the data in place (no re-render, so focus stays put)
+$("rows").addEventListener("input", e => {
+  const f = e.target.dataset.f, row = e.target.closest(".row"); if (!f || !row) return;
+  const it = (tab === "clients" ? data.clients : data.work)[+row.dataset.i];
+  it[f] = e.target.value.trim() ? e.target.value : "";
+  setDirty(true);
+  if (f === "cat") render();
+});
+
+$("rows").addEventListener("click", e => {
+  const a = e.target.closest("button[data-a]")?.dataset.a; if (!a) return;
+  const i = +e.target.closest(".row").dataset.i, arr = tab === "clients" ? data.clients : data.work;
+  if (a === "del") {
+    const name = arr[i].title || arr[i].name || "this item";
+    if (!confirm(`Remove "${name}" from the site? The file stays in the repository.`)) return;
+    arr.splice(i, 1);
+  } else {
+    const same = items().map(([, j]) => j), k = same.indexOf(i), j = same[a === "up" ? k - 1 : k + 1];
+    if (j === undefined) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  setDirty(true); render();
+});
+
+$("rows").addEventListener("change", async e => {
+  if (e.target.dataset.a !== "replace" || !e.target.files[0]) return;
+  const i = +e.target.closest(".row").dataset.i, arr = tab === "clients" ? data.clients : data.work;
+  const r = await upload(e.target.files[0], tab === "clients" ? "clients" : arr[i].cat);
+  if (!r) return;
+  if (tab === "clients") arr[i].logo = r.src; else Object.assign(arr[i], r.poster ? { src: r.src, poster: r.poster } : { src: r.src });
+  setDirty(true); render();
+});
+
+/* ---------- adding files ---------- */
+const drop = $("drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); addFiles([...e.dataTransfer.files]); });
+$("file").onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
+
+async function addFiles(files) {
+  const cat = tab;
+  for (const file of files) {
+    const r = await upload(file, cat === "clients" ? "clients" : cat);
+    if (!r) continue;
+    const name = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    const title = name.charAt(0).toUpperCase() + name.slice(1);
+    if (cat === "clients") data.clients.push({ name: title, logo: r.src, note: "" });
+    else data.work.push({ cat, title, client: "", desc: "", src: r.src, ...(r.poster ? { poster: r.poster } : {}) });
+    setDirty(true); render();
+  }
+}
+
+// uploads one file (and a poster frame for videos); returns { src, poster? } or null
+async function upload(file, folder) {
+  const li = document.createElement("li"); $("progress").append(li);
+  const say = t => li.textContent = `${file.name}: ${t}`;
+  const isVideo = file.type.startsWith("video/"), isImage = file.type.startsWith("image/");
+  try {
+    if (!isVideo && !isImage) throw new Error("not an image or video, skipped");
+    if (isVideo && !isVidCat(folder)) throw new Error("videos go in Motion graphics or Video editing");
+    if (isImage && isVidCat(folder)) throw new Error("images go in the other sections");
+    if (isVideo && file.size > VIDEO_MAX_MB * 1e6) throw new Error(`${(file.size / 1e6).toFixed(0)} MB is too large. Export it at 720p or 1080p under ${VIDEO_MAX_MB} MB and try again`);
+    const stem = `uploads/${folder}/${Date.now().toString(36)}-${file.name.toLowerCase().replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "file"}`;
+    let blob = file, ext = (file.name.split(".").pop() || "").toLowerCase(), poster = null;
+    if (isImage && file.type !== "image/gif" && file.type !== "image/svg+xml") ({ blob, ext } = await shrink(file));
+    if (isVideo) poster = await frame(file);
+    say("uploading…");
+    const src = `${stem}.${ext}`;
+    await putFile(src, blob, `Add ${src}`);
+    local[src] = URL.createObjectURL(blob);
+    let posterPath;
+    if (poster) { posterPath = `${stem}.jpg`; await putFile(posterPath, poster, `Add ${posterPath}`); local[posterPath] = URL.createObjectURL(poster); }
+    say("done"); setTimeout(() => li.remove(), 4000);
+    return { src, ...(posterPath ? { poster: posterPath } : {}) };
+  } catch (err) { say(err.message); li.style.color = "#C21B1B"; return null; }
+}
+
+// resize large images in the browser so the site stays fast
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const s = Math.min(1, IMAGE_MAX_PX / Math.max(img.width, img.height));
+  const png = file.type === "image/png"; // keep transparency for logos
+  const c = new OffscreenCanvas(Math.round(img.width * s), Math.round(img.height * s));
+  const g = c.getContext("2d");
+  if (!png) { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await c.convertToBlob(png ? { type: "image/png" } : { type: "image/jpeg", quality: .86 });
+  return { blob: s === 1 && blob.size > file.size ? file : blob, ext: png ? "png" : s === 1 && blob.size > file.size ? file.name.split(".").pop().toLowerCase() : "jpg" };
+}
+
+// grab a still from the video to show before it loads
+function frame(file) {
+  return new Promise(res => {
+    const v = document.createElement("video"), u = URL.createObjectURL(file);
+    v.muted = true; v.preload = "auto"; v.src = u;
+    v.onloadedmetadata = () => { v.currentTime = Math.min(2, v.duration / 2 || 0); };
+    v.onseeked = () => {
+      const w = Math.min(540, v.videoWidth), c = document.createElement("canvas");
+      c.width = w; c.height = Math.round(v.videoHeight * w / v.videoWidth);
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob(b => { URL.revokeObjectURL(u); res(b); }, "image/jpeg", .8);
+    };
+    v.onerror = () => res(null);
+  });
+}
+
+/* ---------- save ---------- */
+$("save").onclick = async () => {
+  const bad = data.work.find(w => !(w.title || "").trim());
+  if (bad) { status("Every piece needs a title.", "err"); tab = bad.cat; render(); return; }
+  $("save").disabled = true; status("Saving…");
+  try {
+    const text = JSON.stringify(data, null, 2) + "\n";
+    const r = await gh("/contents/data.json", { method: "PUT", body: JSON.stringify({ message: "Update portfolio from admin", content: bytesToB64(new TextEncoder().encode(text)), sha: dataSha }) });
+    dataSha = r.content.sha; dirty = false;
+    status("Saved. The live site updates in about a minute.", "ok");
+  } catch (err) { status(err.message, "err"); $("save").disabled = false; }
+};
+</script>
+</body>
+</html>

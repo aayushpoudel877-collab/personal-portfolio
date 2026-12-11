@@ -1,0 +1,298 @@
+{
+  "work": [
+    {
+      "cat": "motion",
+      "title": "Study in Japan reel",
+      "client": "Abroad Gate",
+      "desc": "Animated intake reel with bilingual kinetic type and a cherry-blossom palette.",
+      "src": "_site/media/motion-graphic-abroad-gate-study-in-japan-reel.mp4",
+      "poster": "_site/media/motion-graphic-abroad-gate-study-in-japan-reel.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "Christmas offer reel",
+      "client": "Biggyaan",
+      "desc": "Gift-box reveal and festive motion for the NEB tuition app's holiday offer.",
+      "src": "_site/media/motion-graphic-biggyaan-christmas-offer-reel.mp4",
+      "poster": "_site/media/motion-graphic-biggyaan-christmas-offer-reel.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "Admission promo",
+      "client": "College Guide Nepal",
+      "desc": "A group-chat story told in motion: friends asking which college to join.",
+      "src": "_site/media/motion-graphic-college-guide-nepal-admission-promo.mp4",
+      "poster": "_site/media/motion-graphic-college-guide-nepal-admission-promo.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "+2 tuition classes",
+      "client": "Saral Shikshya",
+      "desc": "Typographic reel announcing Plus Two classes, built around one bold number.",
+      "src": "_site/media/motion-graphic-reel-tuition-classes.mp4",
+      "poster": "_site/media/motion-graphic-reel-tuition-classes.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "Study in Australia",
+      "client": "Samrajya",
+      "desc": "Short destination promo with layered skyline and title animation.",
+      "src": "_site/media/motion-graphic-abroad-promo.mp4",
+      "poster": "_site/media/motion-graphic-abroad-promo.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "Logo showcase",
+      "client": "Samrajya",
+      "desc": "Eight-second agency reel presenting a set of logo projects.",
+      "src": "_site/media/motion-graphic-brand-maing.mp4",
+      "poster": "_site/media/motion-graphic-brand-maing.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "Accounting demo class",
+      "client": "",
+      "desc": "Explainer-style promo animating debit and credit for a free demo class.",
+      "src": "_site/media/motion-graphic-account-demo-promo.mp4",
+      "poster": "_site/media/motion-graphic-account-demo-promo.jpg"
+    },
+    {
+      "cat": "motion",
+      "title": "Lyric edit",
+      "client": "",
+      "desc": "Mood edit pairing close-up footage with handwritten-style lyric captions.",
+      "src": "_site/media/motion-graphic-video.mp4",
+      "poster": "_site/media/motion-graphic-video.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "NEB tuition Christmas offer",
+      "client": "Biggyaan",
+      "desc": "App offer post with 3D phone, gifts and a seasonal headline.",
+      "src": "_site/img/poster-design-cristmash-ad.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Predict & Win",
+      "client": "Saral Shikshya",
+      "desc": "NPL final engagement post with team crests and cash-prize mechanics.",
+      "src": "_site/img/poster-design-sport.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Study in Japan",
+      "client": "Abroad Gate",
+      "desc": "Intake poster with Japanese landmarks and counselling details.",
+      "src": "_site/img/poster-design-japan-promo.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Rank 1 congratulations",
+      "client": "Saral Shikshya",
+      "desc": "Result post celebrating a CEE B.Sc. Nursing topper.",
+      "src": "_site/img/poster-design-congrulation-post.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Entrance preparation 2084",
+      "client": "Saral Shikshya",
+      "desc": "B.Sc. CSIT and Engineering class launch with physical and online options.",
+      "src": "_site/img/poster-design-facebook-post.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Study in UK",
+      "client": "Samrajya",
+      "desc": "Master's degree offer with key requirements set in quick-read badges.",
+      "src": "_site/img/poster-design-contry-promo3.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "CBT test for IOE aspirants",
+      "client": "Saral Shikshya",
+      "desc": "App-based mock test promo for the rebranded Saral Pathshala.",
+      "src": "_site/img/poster-design-app-promote.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Japanese N4 classes",
+      "client": "Abroad Gate",
+      "desc": "Language course poster with feature list and limited-seat call to action.",
+      "src": "_site/img/poster-design-japanpromo.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Study in Australia",
+      "client": "Samrajya",
+      "desc": "Destination poster with Sydney skyline and visa highlights.",
+      "src": "_site/img/poster-design-contry-promo.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Laxmi Puja greeting",
+      "client": "College Guide Nepal",
+      "desc": "Tihar greeting with marigold garlands and Devanagari lettering.",
+      "src": "_site/img/poster-design-festive-post.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Admission open",
+      "client": "Saral Shikshya",
+      "desc": "Entrance class admission post with a 50% early discount.",
+      "src": "_site/img/poster-design-promotion-ad.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Lenovo LOQ offer",
+      "client": "",
+      "desc": "Retail product post for a gaming laptop with specs and festive gifts.",
+      "src": "_site/img/poster-design-product.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Study abroad",
+      "client": "Samrajya",
+      "desc": "Multi-country poster for India, UK, Australia, USA and Bangladesh.",
+      "src": "_site/img/poster-design-country-promo-2.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Free recorded classes",
+      "client": "Saral Shikshya",
+      "desc": "Saral Pathshala app promo for anytime video lessons.",
+      "src": "_site/img/poster-design-class-promote.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Study abroad intake",
+      "client": "Samrajya",
+      "desc": "Australia, USA, UK and Korea in one flag-led layout.",
+      "src": "_site/img/poster-design-promo-country.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "Digital experiences",
+      "client": "Samrajya",
+      "desc": "Agency brand post showing print and screen work together.",
+      "src": "_site/img/poster-design-brand-promotion.jpg"
+    },
+    {
+      "cat": "poster",
+      "title": "World Environment Day",
+      "client": "Samrajya",
+      "desc": "Awareness post: a globe plugged into a mouse cable, growing leaves.",
+      "src": "_site/img/poster-design-festive-post-env.jpg"
+    },
+    {
+      "cat": "logo",
+      "title": "Pahadi Coffee House",
+      "client": "",
+      "desc": "Mountain-in-a-cup mark with a warm slab wordmark.",
+      "src": "_site/img/logo-design-coffee.png"
+    },
+    {
+      "cat": "logo",
+      "title": "Jeevan Mart",
+      "client": "",
+      "desc": "Retail wordmark where the J doubles as a shopping cart.",
+      "src": "_site/img/logo-design-jeevan-mart.png"
+    },
+    {
+      "cat": "logo",
+      "title": "Yak Ride",
+      "client": "",
+      "desc": "Yak-horn mark for a ride service, set in friendly green.",
+      "src": "_site/img/logo-design-yak-ride.jpg"
+    },
+    {
+      "cat": "logo",
+      "title": "College Guide Nepal",
+      "client": "College Guide Nepal",
+      "desc": "Open book and graduation cap for an admissions guide.",
+      "src": "_site/img/logo-design-college-guide-nepal.jpg"
+    },
+    {
+      "cat": "logo",
+      "title": "Saral Shikshya Tuition",
+      "client": "Saral Shikshya",
+      "desc": "Sub-brand lockup for the academy's tuition classes.",
+      "src": "_site/img/logo-design-saral-shikshya-tuition.jpg"
+    },
+    {
+      "cat": "video",
+      "title": "Intake announcement",
+      "client": "Samrajya",
+      "desc": "Presenter-led reel cut tight for an upcoming study-abroad intake.",
+      "src": "_site/media/video-editing-intake.mp4",
+      "poster": "_site/media/video-editing-intake.jpg"
+    },
+    {
+      "cat": "video",
+      "title": "Academy feature",
+      "client": "Saral Shikshya",
+      "desc": "On-camera piece filmed at the academy, edited with captions.",
+      "src": "_site/media/video-editing-videoo.mp4",
+      "poster": "_site/media/video-editing-videoo.jpg"
+    },
+    {
+      "cat": "video",
+      "title": "Agency content reel",
+      "client": "Samrajya",
+      "desc": "Talking-head social content for Samrajya Digital.",
+      "src": "_site/media/video-editing-content.mp4",
+      "poster": "_site/media/video-editing-content.jpg"
+    },
+    {
+      "cat": "video",
+      "title": "MSc Cyber Security",
+      "client": "",
+      "desc": "Course explainer with bold on-screen titles over presenter footage.",
+      "src": "_site/media/video-editing-video.mp4",
+      "poster": "_site/media/video-editing-video.jpg"
+    },
+    {
+      "cat": "banner",
+      "title": "Study abroad banner",
+      "client": "Samrajya",
+      "desc": "Wide header with landmarks, flags and a flying-student hero.",
+      "src": "_site/img/banner-baner.jpg"
+    }
+  ],
+  "clients": [
+    {
+      "name": "Saral Shikshya Academy",
+      "logo": "_site/img/clients/saral-shikshya.png",
+      "note": "In-house, Dec 2025 to now"
+    },
+    {
+      "name": "Samrajya Digital",
+      "logo": "_site/img/clients/samrajya-digital.png",
+      "note": "In-house, May to Dec 2025"
+    },
+    {
+      "name": "Samrajya Education",
+      "logo": "_site/img/clients/samrajya-education.png",
+      "note": "Posters, banner and reels"
+    },
+    {
+      "name": "Abroad Gate",
+      "logo": "_site/img/clients/abroad-gate.png",
+      "note": "Posters and reels"
+    },
+    {
+      "name": "Biggyaan",
+      "logo": "_site/img/clients/biggyaan.png",
+      "note": "Posters and reels"
+    },
+    {
+      "name": "College Guide Nepal",
+      "logo": "_site/img/clients/college-guide-nepal.png",
+      "note": "Logo, posters and reels"
+    },
+    {
+      "name": "Himmcom Outlet",
+      "logo": "_site/img/clients/himmcom.png",
+      "note": "Product posts"
+    }
+  ]
+}
