@@ -3,8 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aayush Poudel — Graphic Designer & Video Editor</title>
-<meta name="description" content="Posters, logos, motion graphics and video edits by Aayush Poudel, graphic designer and video editor in Kathmandu.">
+<title>Aayush Poudel | Graphic Designer & Video Editor in Kathmandu, Nepal</title>
+<meta name="description" content="Aayush Poudel is a graphic designer and video editor in Kathmandu, Nepal. Portfolio of posters, social media designs, logos, motion graphics and video edits for education and marketing brands.">
+<link rel="canonical" href="https://aayushpoudel877-collab.github.io/personal-portfolio/">
+<meta name="author" content="Aayush Poudel">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Aayush Poudel">
+<meta property="og:title" content="Aayush Poudel | Graphic Designer & Video Editor in Kathmandu">
+<meta property="og:description" content="Posters, logos, motion graphics and video edits for education and marketing brands in Nepal.">
+<meta property="og:url" content="https://aayushpoudel877-collab.github.io/personal-portfolio/">
+<meta property="og:image" content="https://aayushpoudel877-collab.github.io/personal-portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="A collage of poster designs by Aayush Poudel">
+<meta property="profile:first_name" content="Aayush">
+<meta property="profile:last_name" content="Poudel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -138,7 +156,7 @@ dialog[open] .vw { animation: fade .25s ease; }
   <section class="hero" aria-label="Introduction">
     <div class="wall" aria-hidden="true"><div class="track" id="track"></div></div>
     <div class="intro">
-      <h1>Posters, logos and motion for brands in Kathmandu.</h1>
+      <h1>Aayush Poudel designs posters, logos and motion for brands in Kathmandu.</h1>
       <p>I'm a graphic designer and video editor working in-house with education and marketing teams, from the feed post to the admissions reel.</p>
     </div>
   </section>
@@ -177,6 +195,7 @@ dialog[open] .vw { animation: fade .25s ease; }
     <div class="cols">
       <div><h3>Now</h3><p>Graphic Designer & Video Editor, Saral Shikshya Academy. Dec 2025 – present.</p></div>
       <div><h3>Before</h3><p>Graphic Designer & Video Editor, Samrajya Digital. May – Dec 2025.</p></div>
+      <div><h3>Services</h3><ul><li>Poster and social media design</li><li>Logo and brand identity design</li><li>Motion graphics and reels</li><li>Video editing</li></ul></div>
       <div><h3>Tools</h3><ul><li>Photoshop, Illustrator, Canva</li><li>After Effects, Premiere Pro, CapCut</li></ul></div>
       <div><h3>Study</h3><p>Bachelor in Information Technology, ongoing.</p></div>
     </div>
@@ -187,7 +206,7 @@ dialog[open] .vw { animation: fade .25s ease; }
     <a class="mail" href="mailto:aayushpoudel877@gmail.com">aayushpoudel877@gmail.com</a>
     <div class="row">
       <span>Call <a href="tel:+9779767223140">976 722 3140</a> or <a href="tel:+9779823245401">982 324 5401</a></span>
-      <span>Budhanilkantha-11, Kapan, Kathmandu</span>
+      <span>Budhanilkantha-11, Kapan, Kathmandu, Nepal</span>
     </div>
   </section>
 </main>
@@ -212,51 +231,32 @@ dialog[open] .vw { animation: fade .25s ease; }
   <button class="vbtn vclose" id="v-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
 </dialog>
 
+<script src="render.js"></script>
 <script>
-/* The work and client lists live in data.json. Edit them with admin.html. */
-const CATS = { motion: "Motion graphics", poster: "Poster design", logo: "Logo design", video: "Video editing", banner: "Banners" };
+/* The work and client lists live in data.json; edit them with admin.html.
+   On the live site build.js has already put the same HTML in the page for search engines,
+   so the page only rebuilds it when opened without the build (local preview). */
 const SHOW = 12; // pieces per section before "Show all"
-const isVid = w => w.cat === "motion" || w.cat === "video";
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const built = "built" in document.documentElement.dataset;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ICON_OFF = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2"/></svg>`;
-const ICON_ON = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
-let WORK = [];
-
-/* ---------- tiles ---------- */
-function tile(w, i) {
-  const t = esc(w.title), poster = w.poster ? ` poster="${esc(w.poster)}"` : "";
-  const media = isVid(w)
-    ? `<video class="auto" muted loop playsinline preload="none"${poster} src="${esc(w.src)}"></video>
-       <button class="snd" type="button" aria-pressed="false" aria-label="Sound for ${t}"><span class="ic"><span class="off">${ICON_OFF}</span><span class="on">${ICON_ON}</span><span class="off">Tap for sound</span><span class="on">Sound on</span></span></button>
-       <button class="exp" type="button" data-i="${i}" aria-label="Open ${t} larger"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`
-    : `<button class="open" type="button" data-i="${i}" aria-label="Open ${t}"><img src="${esc(w.src)}" alt="${t}${w.desc ? ": " + esc(w.desc) : ""}" loading="lazy"></button>`;
-  const ratio = isVid(w) ? "9/16" : w.cat === "poster" ? "1" : "";
-  return `<figure class="tile" data-i="${i}"><div class="media"${ratio ? ` style="aspect-ratio:${ratio}"` : ""}>${media}</div><figcaption><strong>${t}</strong><span>${esc(w.desc)}</span></figcaption></figure>`;
-}
+let WORK = [], CLIENT_LIST = [];
 
 function render() {
+  const slugs = withSlugs(WORK);
   document.querySelectorAll(".sec[data-cat]").forEach(sec => {
     const items = WORK.map((w, i) => [w, i]).filter(([w]) => w.cat === sec.dataset.cat);
     sec.hidden = !items.length;
-    sec.querySelector(".grid").innerHTML = items.map(([w, i]) => tile(w, i)).join("");
+    if (!built) sec.querySelector(".grid").innerHTML = items.map(([w, i]) => tile(w, i, slugs[i])).join("");
     sec.querySelectorAll(".tile").forEach((t, k) => t.classList.toggle("extra", k >= SHOW));
     sec.querySelector(".more")?.remove();
     if (items.length > SHOW) sec.insertAdjacentHTML("beforeend", `<button type="button" class="more">Show all ${items.length}</button>`);
   });
-
-  /* hero wall: posters and reels interleaved, doubled for a seamless loop */
-  const reels = WORK.filter(w => w.cat === "motion"), posters = WORK.filter(w => w.cat === "poster");
-  const wall = posters.flatMap((p, k) => k % 2 || !reels.length ? [p] : [p, reels[(k / 2) % reels.length]]).slice(0, 16);
-  const wallHTML = wall.map(w => isVid(w)
-    ? `<video class="rl auto" muted loop playsinline preload="none"${w.poster ? ` poster="${esc(w.poster)}"` : ""} src="${esc(w.src)}"></video>`
-    : `<img class="sq" src="${esc(w.src)}" alt="" loading="lazy">`).join("");
-  document.getElementById("track").innerHTML = wallHTML + wallHTML;
-  document.querySelector(".wall").hidden = !wall.length;
-
-  /* clients */
-  document.getElementById("co").innerHTML = CLIENT_LIST.map(c => `<li><div class="media"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy"></div><figcaption><strong>${esc(c.name)}</strong><span>${esc(c.note)}</span></figcaption></li>`).join("");
-  document.getElementById("clients").hidden = !CLIENT_LIST.length;
+  if (!built) {
+    document.getElementById("track").innerHTML = wallHTML(WORK);
+    document.getElementById("co").innerHTML = CLIENT_LIST.map(clientItem).join("");
+  }
+  document.querySelector(".wall").hidden = !document.getElementById("track").children.length;
+  document.getElementById("clients").hidden = !document.querySelector("#co li");
 
   /* filter options come from the data, so new clients appear on their own */
   const names = [...new Set(WORK.map(w => w.client).filter(Boolean))];
@@ -339,7 +339,6 @@ dlg.addEventListener("close", () => {
 });
 
 /* ---------- load ---------- */
-let CLIENT_LIST = [];
 fetch("data.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
