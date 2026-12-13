@@ -116,13 +116,6 @@
     },
     {
       "cat": "poster",
-      "title": "CBT test for IOE aspirants",
-      "client": "Saral Shikshya",
-      "desc": "App-based mock test promo for the rebranded Saral Pathshala.",
-      "src": "_site/img/poster-design-app-promote.jpg"
-    },
-    {
-      "cat": "poster",
       "title": "Japanese N4 classes",
       "client": "Abroad Gate",
       "desc": "Language course poster with feature list and limited-seat call to action.",
@@ -162,13 +155,6 @@
       "client": "Samrajya",
       "desc": "Multi-country poster for India, UK, Australia, USA and Bangladesh.",
       "src": "_site/img/poster-design-country-promo-2.jpg"
-    },
-    {
-      "cat": "poster",
-      "title": "Free recorded classes",
-      "client": "Saral Shikshya",
-      "desc": "Saral Pathshala app promo for anytime video lessons.",
-      "src": "_site/img/poster-design-class-promote.jpg"
     },
     {
       "cat": "poster",
@@ -257,6 +243,27 @@
       "desc": "Course explainer with bold on-screen titles over presenter footage.",
       "src": "_site/media/video-editing-video.mp4",
       "poster": "_site/media/video-editing-video.jpg"
+    },
+    {
+      "cat": "standee",
+      "title": "+2 tuition classes",
+      "client": "Saral Shikshya",
+      "desc": "Roll-up standee for science and management tuition, physical and online.",
+      "src": "_site/img/standee-tuition-classes.jpg"
+    },
+    {
+      "cat": "standee",
+      "title": "Entrance preparation classes",
+      "client": "Saral Shikshya",
+      "desc": "Roll-up standee for IOE, CEE, CSIT and other entrance prep, with NEB tuition.",
+      "src": "_site/img/standee-entrance-preparation.jpg"
+    },
+    {
+      "cat": "standee",
+      "title": "+2 tuition special offer",
+      "client": "Saral Shikshya",
+      "desc": "Offer standee with a presenter, subject lists and both class modes.",
+      "src": "_site/img/standee-special-offer.jpg"
     },
     {
       "cat": "banner",

@@ -1,7 +1,7 @@
 /* Shared by the page (in the browser) and build.js (in Node),
    so search engines get exactly the HTML visitors see. */
 const SITE = "https://aayushpoudel877-collab.github.io/personal-portfolio/";
-const CATS = { motion: "Motion graphics", poster: "Poster design", logo: "Logo design", video: "Video editing", banner: "Banners" };
+const CATS = { motion: "Motion graphics", poster: "Poster design", logo: "Logo design", video: "Video editing", standee: "Standees", banner: "Banners" };
 const isVid = w => w.cat === "motion" || w.cat === "video";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
