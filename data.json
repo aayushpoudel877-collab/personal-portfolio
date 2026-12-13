@@ -2,6 +2,14 @@
   "work": [
     {
       "cat": "motion",
+      "title": "Personal brand intro",
+      "client": "",
+      "desc": "Self-intro reel: kinetic type, a silhouette reveal, a spinning skills wheel and fast brand-card cuts.",
+      "src": "_site/media/motion-graphic-personal-brand-intro.mp4",
+      "poster": "_site/media/motion-graphic-personal-brand-intro.jpg"
+    },
+    {
+      "cat": "motion",
       "title": "Study in Japan reel",
       "client": "Abroad Gate",
       "desc": "Animated intake reel with bilingual kinetic type and a cherry-blossom palette.",
